@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Upload Foto</title>
+
+<style>
+body{
+    font-family: Monospace, sans-serif;
+    background: linear-gradient(135deg,#4fae,#00fe);
+    text-align: center;
+    padding: 8px;
+}
+
+.container{
+    background: #456e;
+    width: 250px;
+    margin-top:80px;
+    margin-bottom:70px;
+    padding: 40px;
+    border-radius: 35px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+input[type="file"]{
+    display: none;
+}
+
+.upload-btn{
+    display: inline-block;
+    padding: 12px 20px;
+    background: #4facfe;
+    color: white;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.upload-btn:hover{
+    transform: scale(1.05);
+}
+
+.selanjutnya {
+    width: 100%;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    background: #4facfe;
+    color: white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.selanjutnya:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 20px rgba(255,255,255,0.5);
+}
+
+#preview{
+    margin-top: 20px;
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 3px solid #4facfe;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Upload Foto Favorite</h2>
+
+    <label for="foto" class="upload-btn">
+        📷 Pilih Foto
+    </label>
+
+    <input type="file" id="foto" accept="image/*">
+
+    <img id="preview" src="" alt="">
+</div>
+
+<button class="selanjutnya" onclick="window.location.href='Tentang.html'">Selanjutnya</button>
+
+    <script>
+        const foto = document.getElementById("foto");
+        const preview = document.getElementById("preview");
+
+        foto.addEventListener("change", function() {
+            const file = this.files[0];
+
+            if(file){
+                const reader = new FileReader();
+
+                reader.onload = function(e){
+                    preview.src = e.target.result;
+                    preview.style.display = "block";
+                }
+
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+
+</body
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+<title>Login Modern</title>
+
+</head>
+<body>
+
+<div class="login-box">
+    <div class="icon">🚀</div>
+     <h2>Login</h2>
+     
+   <div class="input-group"> <input type="text" id="username" placeholder="Username">
+    <br><br>
+   </div> 
+   
+      <div class="input-group">
+    <input type="password" id="password" placeholder="Password">
+    <br><br>
+  </div>
+    
+    <button class="login-btn" onclick="login()">Login</button>
+
+    <script>
+        function login() {
+            let username = document.getElementById("username").value;
+            let password = document.getElementById("password").value;
+
+            // Username dan password yang benar
+            if (username === "Raffmod" && password === "12345") {
+                window.location.href = "login.html";
+            } else {
+                alert("Username atau password salah!");
+            }
+        }
+    </script>
+
+    <div class="links">
+        <a href="#">Lupa Password?</a>
+    </div>
+</div>
+
+</body>
+</html>

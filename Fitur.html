@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smartphone Modern</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+.phone{
+    width:320px;
+    height:650px;
+    background:#000;
+    border-radius:40px;
+    padding:12px;
+    position:absolute;
+    cursor:grab;
+    box-shadow:0 0 30px rgba(0,0,0,0.6);
+}
+
+.screen{
+    width:100%;
+    height:100%;
+    border-radius:30px;
+    overflow:hidden;
+    background:url("https://images.unsplash.com/photo-1518770660439-4636190af475?w=800") center/cover;
+    position:relative;
+}
+
+.notch{
+    width:130px;
+    height:25px;
+    background:#000;
+    border-radius:0 0 20px 20px;
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+    top:0;
+}
+
+.status{
+    display:flex;
+    justify-content:space-between;
+    color:white;
+    padding:35px 20px 10px;
+    font-size:14px;
+}
+
+.time{
+    text-align:center;
+    color:white;
+    margin-top:20px;
+}
+
+.time h1{
+    font-size:55px;
+}
+
+.apps{
+    position:absolute;
+    bottom:30px;
+    width:100%;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    padding:15px;
+}
+
+.app{
+    width:60px;
+    height:60px;
+    border-radius:18px;
+    background:rgba(255,255,255,0.2);
+    backdrop-filter:blur(10px);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:25px;
+    transition:.3s;
+}
+
+.app:hover{
+    transform:scale(1.15);
+}
+
+.notification{
+    position:absolute;
+    top:80px;
+    left:50%;
+    transform:translateX(-50%);
+    background:white;
+    padding:10px 20px;
+    border-radius:20px;
+    opacity:0;
+    transition:.4s;
+}
+
+.show{
+    opacity:1;
+}
+</style>
+</head>
+<body>
+
+<div class="phone" id="phone">
+    <div class="screen">
+
+        <div class="notch"></div>
+
+        <div class="status">
+            <span>📶 5G</span>
+            <span>🔋 100%</span>
+        </div>
+
+        <div class="time">
+            <h1 id="clock">00:00</h1>
+            <p>Ponsel Modern</p>
+        </div>
+
+        <div class="notification" id="notif">
+            Aplikasi Dibuka
+        </div>
+
+        <div class="apps">
+            <div class="app" onclick="openApp('📷 Kamera')">📷</div>
+            <div class="app" onclick="openApp('🎵 Musik')">🎵</div>
+            <div class="app" onclick="openApp('🌐 Browser')">🌐</div>
+            <div class="app" onclick="openApp('💬 Chat')">💬</div>
+            <div class="app" onclick="openApp('🖼 Galeri')">🖼</div>
+            <div class="app" onclick="openApp('📁 File')">📁</div>
+            <div class="app" onclick="openApp('⚙ Pengaturan')">⚙</div>
+            <div class="app" onclick="openApp('🎮 Game')">🎮</div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+// Jam Digital
+function updateClock(){
+    let now = new Date();
+    let h = String(now.getHours()).padStart(2,'0');
+    let m = String(now.getMinutes()).padStart(2,'0');
+    document.getElementById('clock').innerHTML = h+":"+m;
+}
+setInterval(updateClock,1000);
+updateClock();
+
+// Notifikasi
+function openApp(name){
+    let notif = document.getElementById('notif');
+    notif.innerHTML = name + " dibuka";
+    notif.classList.add('show');
+
+    setTimeout(()=>{
+        notif.classList.remove('show');
+    },2000);
+}
+
+// Drag Smartphone
+const phone = document.getElementById("phone");
+
+let isDragging = false;
+let offsetX, offsetY;
+
+phone.addEventListener("mousedown",(e)=>{
+    isDragging=true;
+    offsetX=e.clientX-phone.offsetLeft;
+    offsetY=e.clientY-phone.offsetTop;
+});
+
+document.addEventListener("mousemove",(e)=>{
+    if(!isDragging) return;
+
+    phone.style.left=(e.clientX-offsetX)+"px";
+    phone.style.top=(e.clientY-offsetY)+"px";
+});
+
+document.addEventListener("mouseup",()=>{
+    isDragging=false;
+});
+</script>
+
+</body>
+</html>
